@@ -17,9 +17,10 @@
 // the HUD markers exist, so a broken build fails loudly.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = process.cwd();
+const root = dirname(fileURLToPath(import.meta.url));
 const gamePath = join(root, "game", "index.html");
 if (!existsSync(gamePath)) {
   throw new Error("game/index.html is missing from the repository");
@@ -49,5 +50,6 @@ const dossier = [
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), dossier + "\n", "utf8");
+writeFileSync(join(outDir, "dossier.txt"), dossier + "\n", "utf8");
 console.log(dossier);
 console.log("SUNPOST ready: game, HUD markers and 4 screenshots verified.");
